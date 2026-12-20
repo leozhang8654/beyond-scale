@@ -1,0 +1,60 @@
+name: Prepare exhibition images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/artwork.yml']
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build missing WebP files from verified sources
+        run: |
+          set -eu
+          mkdir -p img
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          import hashlib, subprocess, io
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from PIL import Image
+
+          def render(item):
+              i, line = item
+              full = Path(f"img/{i}.webp")
+              thumb = Path(f"img/{i}t.webp")
+              if full.exists() and thumb.exists():
+                  return
+              digest, url = line.split()
+              try:
+                  source = subprocess.check_output([
+                      "curl", "-fsSL", "--proto", "=https", "--max-time", "25",
+                      "--retry", "1", "--max-filesize", "10000000", url])
+                  if hashlib.sha256(source).hexdigest() != digest:
+                      raise ValueError("Source hash changed")
+                  with Image.open(io.BytesIO(source)) as art:
+                      art.thumbnail((2100,2100), Image.Resampling.LANCZOS)
+                      art.save(full, quality=92)
+                      art.thumbnail((440,350), Image.Resampling.LANCZOS)
+                      art.save(thumb, quality=83)
+              except Exception as exc:
+                  print(f"::warning::Check image {i} — {exc}", flush=True)
+
+          items = Path("artworks.txt").read_text().splitlines()
+          assert len(items) == 89
+          with ThreadPoolExecutor(5) as pool:
+              list(pool.map(render, enumerate(items)))
+          PY
+      - name: Commit gallery assets
+        run: |
+          git add img
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add verified exhibition images and thumbnails'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          test "$(find img -type f -name '*.webp' | wc -l)" -eq 178
