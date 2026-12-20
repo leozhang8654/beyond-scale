@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>无岸 · Beyond Scale</title><meta name="theme-color" content="#0b0c0f"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/0.webp" as="image"></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v6M12 7v1"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 13C-2 6.5 6.3-.1 12 6.2 17.7-.1 26 6.5 20.3 13Z"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M15 3 6 12l9 9"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 3l9 9-9 9"/></symbol>
+</svg>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 50 42" class="logo" aria-hidden="true"><g transform="translate(25 21) rotate(-27)" stroke-width="1.15"><circle r="18"/><ellipse rx="10" ry="18"/><ellipse rx="4" ry="18"/><ellipse rx="15.5" ry="18"/><path d="M-25 0h50M-16.4-7.5h32.8M-16.4 7.5h32.8"/></g></svg><b>无岸</b><span>BEYOND SCALE</span></div>
+<nav id="rooms" aria-label="选择展厅"></nav>
+<div class="actions">
+<button id="all" title="作品总览 G"><svg><use href="#grid"/></svg><span>总览</span></button>
+<button id="expand" title="沉浸全屏 F" aria-label="沉浸全屏"><svg><use href="#full"/></svg></button>
+</div>
+</header>
+<div class="space">
+<section id="stage" aria-label="展览画面">
+<button class="side" id="back" title="上一件 (←)" aria-label="上一件"><svg><use href="#prev"/></svg></button>
+<div id="frame"><img draggable="false" id="art" src="img/0.webp" alt="表面张力" title="点击放大 · 左右滑动换画" tabindex="0" role="button"></div>
+<button class="side" id="forward" title="下一件 (→)" aria-label="下一件"><svg><use href="#next"/></svg></button>
+</section>
+<aside hidden id="details"><button class="close" id="hide" aria-label="关闭展签"><svg><use href="#cross"/></svg></button><div id="notes"></div></aside>
+</div>
+<footer>
+<div id="caption" aria-live="polite"><h1 id="name"></h1><div id="author"></div></div>
+<div class="strip" id="strip" aria-label="本厅作品"></div>
+<div class="actions"><div id="count"></div><button id="info" title="作品展签 I"><svg><use href="#tag"/></svg>展签</button></div>
+</footer>
+<button id="leave" class="close" aria-label="退出沉浸全屏" hidden><svg><use href="#cross"/></svg></button>
+<div id="zoom" hidden><button id="minus" aria-label="缩小">−</button><button id="reset">100%</button><button id="plus" aria-label="放大">+</button><button class="close" id="exitZoom" aria-label="结束放大"><svg><use href="#cross"/></svg></button></div>
+</main>
+<dialog id="catalog" aria-label="作品总览"><div class="bar"><h2>作品总览 <span class="mini">　89 件</span></h2><button class="close" id="dismiss" aria-label="关闭总览"><svg><use href="#cross"/></svg></button></div><div id="list"></div></dialog>
+<script src="catalog.js"></script><script src="app.js"></script></body></html>
