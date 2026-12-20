@@ -45,7 +45,7 @@ jobs:
                   print(f"::warning::Check image {i} — {exc}", flush=True)
 
           items = Path("artworks.txt").read_text().splitlines()
-          assert len(items) == 89
+          assert len(items) == 137
           with ThreadPoolExecutor(5) as pool:
               list(pool.map(render, enumerate(items)))
           PY
@@ -57,4 +57,4 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-          test "$(find img -type f -name '*.webp' | wc -l)" -eq 178
+          test "$(find img -type f -name '*.webp' | wc -l)" -eq 274
