@@ -46,7 +46,7 @@ jobs:
 
           items = Path("artworks.txt").read_text().splitlines()
           assert len(items) == 137
-          with ThreadPoolExecutor(5) as pool:
+          with ThreadPoolExecutor(4) as pool:
               list(pool.map(render, enumerate(items)))
           PY
       - name: Commit gallery assets
